@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: awesome-tanvi-962a80762f-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-d24ca1-coll-20fe1761f7664a56a62600a9f34d2735/ # e.g. /infallible-naveen-... awesome-tanvi-962a80762f/
+  scaleTargetRef:
+    name: awesome-tanvi-962a80762f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: awesome-tanvi-962a80762f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

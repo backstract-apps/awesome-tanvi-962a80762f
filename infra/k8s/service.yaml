@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: awesome-tanvi-962a80762f-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: awesome-tanvi-962a80762f
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
